@@ -1,0 +1,175 @@
+/* ---------- Luxera shared styles (use on every page) ---------- */
+:root {
+  --bg: #f0c988;
+  --ink: #2b1a10;
+  --accent: #5a1e2b;      /* deep garnet */
+  --bar: #1a1210;
+  --light: #fff8ea;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Announcement bar ---------- */
+.topbar {
+  background: var(--bar);
+  color: var(--light);
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  padding: 8px 16px;
+}
+
+/* ---------- Navigation ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  position: relative;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: clamp(16px, 3vw, 40px);
+}
+
+.nav-links a {
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { border-color: var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(32px, 6vw, 80px) 6%;
+}
+
+.hero-text h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.hero-text p {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  max-width: 34ch;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--light);
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover { background: var(--bar); transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.btn-ghost:hover { background: var(--ink); color: var(--light); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Image side: if p1.jpg is missing, the gradient shows instead */
+.hero-image {
+  order: -1;
+  min-height: 350px;
+  background:
+    url("p1.jpg") center / cover no-repeat,
+    linear-gradient(135deg, #c9974a, #5a1e2b);
+}
+
+/* ---------- Intro strip under the hero ---------- */
+.intro {
+  text-align: center;
+  padding: clamp(40px, 7vw, 90px) 6%;
+}
+
+.intro h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 12px;
+}
+
+.intro p { max-width: 55ch; margin: 0 auto; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--bar);
+  color: var(--light);
+  text-align: center;
+  padding: 24px 5%;
+  font-size: 0.9rem;
+}
+
+/* ---------- Tablet & phone ---------- */
+@media (max-width: 800px) {
+  .site-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 5%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+  }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-image { min-height: 45vh; }
+  .hero-text { align-items: center; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
